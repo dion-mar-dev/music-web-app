@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+lambda/login/node_modules
+lambda/getSubscriptions/node_modules
+lambda/addSubscription/node_modules
+lambda/removeSubscription/node_modules
+
+# Environment variables and secrets
+.env
+.env.local
+.env.*.local
+*.zip
+
+# AWS credentials
+*.pem
+*.key
+credentials
+config
+*service-account*.json
+
+# Documentation containing actual secret values
+env-vars-do-not-commit.md
+set-env-vars.sh
+
+# macOS
+.DS_Store

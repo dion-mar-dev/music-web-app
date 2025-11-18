@@ -1,0 +1,87 @@
+<div class="container">
+  <div class="login-container">
+    <h1>MusicStream</h1>
+    <form id="form-login">
+      <h2>Login</h2>
+      <div id="error-message" class="error-message"></div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required />
+      </div>
+      <button id="login-btn" type="submit" class="btn-primary">Login</button>
+      <p class="register-text">
+        Don't have an account? <a href="/register">Register here</a>
+      </p>
+    </form>
+  </div>
+</div>
+<script>
+  // attaches an event listener to the entire document
+  // waits for the HTML document to be fully loaded before running any code inside
+  // - firsr par for the event type, only want code to execute when DOM elements are loaded
+  // - second is the callback function that executes when the event fires
+  document.addEventListener("DOMContentLoaded", () => {
+    const loginBtn = document.getElementById("form-login");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const errorMessage = document.getElementById("error-message");
+    // alert("fadfadsfasdfasad!!!!!!");
+    // creates a direct connection between the HTML button element with the ID "login-btn" and the JavaScript function
+    // automatically trigerred when the button is clicked
+    loginBtn.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      // Clear previous error messages
+      errorMessage.textContent = "";
+
+      // intial validationn
+      if (!emailInput.value || !passwordInput.value) {
+        errorMessage.textContent = "Please enter both email and password";
+        return;
+      }
+
+      // Can now procede..
+      // will use json as content-type
+      const loginData = {
+        email: emailInput.value,
+        password: passwordInput.value,
+      };
+
+      try {
+        // Send login request to the server
+        // alert("TRIGEREDDDD!!!!!!");
+        // '/api/login' is our endpoint on the back end (ie. route handler)
+        // browser automatically appends to base url
+        const response = await fetch("/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          // Have to convert JS-object into (json-formatted) plain string
+          body: JSON.stringify(loginData),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          // console logs only visible in developer tools, not ui (else can use alert())
+          console.error("Error: My server didn`t like your credentials...");
+          errorMessage.textContent =
+            data.message || "Email or password is invalid";
+          return;
+        }
+
+        // If success, redirect to  main page!
+        // triggers a GET request. Loads the response as a completely new page.
+        window.location.href = "/";
+      } catch (error) {
+        // console logs only visible in developer tools, not ui
+        console.error("Login error:", error);
+        errorMessage.textContent = "An error occurred. Please try again later.";
+      }
+    });
+  });
+</script>

@@ -1,0 +1,48 @@
+<div class="query-area">
+  <h3>Search Music</h3>
+  <form method="get" action="/query">
+    <input type="text" name="title" placeholder="Title" />
+    <input type="text" name="artist" placeholder="Artist" />
+    <input type="text" name="album" placeholder="Album" />
+    <input type="text" name="year" placeholder="Year" />
+    <button type="submit">Query</button>
+  </form>
+
+  <% if (queryResults && queryResults.length > 0) { %>
+    <h4>Query Results</h4>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Artist</th>
+          <th>Year</th>
+          <th>Album</th>
+          <th>Image</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% queryResults.forEach(song => { %>
+          <tr>
+            <td><%= song.title %></td>
+            <td><%= song.artist %></td>
+            <td><%= song.year %></td>
+            <td><%= song.album %></td>
+            <td>
+              <img src="<%= song.img_url %>" alt="<%= song.artist %> image" width="100" />
+            </td>
+            <td>
+              <form method="post" action="/subscribe">
+                <input type="hidden" name="artist" value="<%= song.artist %>" />
+                <input type="hidden" name="title_album_year" value="<%= song.title_album_year %>" />
+                <input type="submit" value="Subscribe" />
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else if (queryResults) { %>
+    <p>No result is retrieved. Please query again.</p>
+  <% } %>
+</div>

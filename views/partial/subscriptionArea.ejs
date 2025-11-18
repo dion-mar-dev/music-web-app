@@ -1,0 +1,38 @@
+<div class="subscription-area">
+    <h2>Subscription Area</h2>
+    <% if (subscriptions && subscriptions.length > 0) { %>
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Artist</th>
+            <th>Year</th>
+            <th>Album</th>
+            <th>Image</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% subscriptions.forEach(function(subscription) { %>
+            <tr>
+              <td><%= subscription.title %></td>
+              <td><%= subscription.artist %></td>
+              <td><%= subscription.year %></td>
+              <td><%= subscription.album %></td>
+              <td>
+                <img src="/image/<%= subscription.artist.replace(/[^a-zA-Z0-9]/g, '').toLowerCase() %>" alt="<%= subscription.artist %> image" width="100">
+              </td>
+              <td>
+                <form action="/remove" method="POST">
+                  <input type="hidden" name="tArtAlbKey" value="<%= subscription.tArtAlbKey %>">
+                  <button type="submit">Remove</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    <% } else { %>
+      <p>You don't have any subscriptions yet.</p>
+    <% } %>
+  </div>

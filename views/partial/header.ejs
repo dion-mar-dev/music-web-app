@@ -1,0 +1,46 @@
+<!-- This is the partial file that contains HTML for the header -->
+<header>
+  <nav>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <% if (!user) { %>
+      <!-- If user is NOT logged in -->
+      <li><a href="/register">Register</a></li>
+      <li><a href="/login">Login</a></li>
+      <% } else { %>
+      <!-- If user IS logged in -->
+      <li>
+        <form id="logoutForm" method="POST">
+          <button type="submit">Logout</button>
+        </form>
+      </li>
+      <% } %>
+    </ul>
+  </nav>
+  <h1>Music Subscription Service</h1>
+  <p>Stream and subscribe to your favorite music</p>
+</header>
+<hr />
+<script>
+  document
+    .getElementById("logoutForm")
+    .addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      try {
+        const response = await fetch("/logout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+        });
+
+        const data = await response.json();
+        alert(data.message);
+
+        if (data.success) {
+          window.location.href = "/";
+        }
+      } catch (error) {
+        console.error("Logout Error: ", error);
+      }
+    });
+</script>

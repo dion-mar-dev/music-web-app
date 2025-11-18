@@ -1,0 +1,39 @@
+{
+    "songs": [
+      {
+        "title": "1904",
+        "artist": "The Tallest Man on Earth",
+        "year": "2012",
+        "album": "There's No Leaving Now",
+        "img_url": "https://raw.githubusercontent.com/YingZhang2015/cc/main/TheTallestManOnEarth.jpg"
+      },
+      {
+        "title": "#40",
+        "artist": "Dave Matthews",
+        "year": "1999",
+        "album": "Listener Supported",
+        "img_url": "https://raw.githubusercontent.com/YingZhang2015/cc/main/DaveMatthews.jpg"
+      },
+      {
+        "title": "40oz to Freedom",
+        "artist": "Sublime",
+        "year": "1996",
+        "album": "40oz. to Freedom",
+        "img_url": "https://raw.githubusercontent.com/YingZhang2015/cc/main/Sublime.jpg"
+      },
+      {
+        "title": "#41",
+        "artist": "Dave Matthews",
+        "year": "1996",
+        "album": "Crash",
+        "img_url": "https://raw.githubusercontent.com/YingZhang2015/cc/main/DaveMatthews.jpg"
+      },
+      {
+        "title": "American Girl",
+        "artist": "Tom Petty",
+        "year": "1977",
+        "album": "Tom Petty and the Heartbreakers",
+        "img_url": "https://raw.githubusercontent.com/YingZhang2015/cc/main/TomPetty.jpg"
+      }
+    ]
+}
